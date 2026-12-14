@@ -734,6 +734,7 @@ impl BigUint {
     ///
     /// This solves for `x` in the interval `[0, modulus)` such that `self * x ≡ 1 (mod modulus)`.
     /// The solution exists if and only if `gcd(self, modulus) == 1`.
+    /// Returns `None` when `modulus` is zero.
     ///
     /// ```
     /// use dyn_bigint::BigUint;
@@ -758,10 +759,9 @@ impl BigUint {
         // https://en.wikipedia.org/wiki/Extended_Euclidean_algorithm#Modular_integers
         // TODO: consider Binary or Lehmer's GCD algorithms for optimization.
 
-        assert!(
-            !modulus.is_zero(),
-            "attempt to calculate with zero modulus!"
-        );
+        if modulus.is_zero() {
+            return None;
+        }
         if modulus.is_one() {
             return Some(Self::ZERO);
         }

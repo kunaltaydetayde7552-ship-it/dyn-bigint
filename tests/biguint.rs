@@ -18,6 +18,12 @@ use num_traits::{
 mod consts;
 use crate::consts::*;
 
+#[test]
+fn test_modinv_zero_modulus_returns_none() {
+    assert_eq!(BigUint::zero().modinv(&BigUint::zero()), None);
+    assert_eq!(BigUint::one().modinv(&BigUint::zero()), None);
+}
+
 #[macro_use]
 mod macros;
 

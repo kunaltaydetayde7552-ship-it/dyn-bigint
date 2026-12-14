@@ -1112,6 +1112,8 @@ impl BigInt {
     /// let x = b.modinv(&n).unwrap();
     /// assert_eq!(x, BigInt::from(-106));
     /// assert_eq!((&b * x).mod_floor(&n), &n + 1);
+    ///
+    /// Returns `None` when `modulus` is zero.
     /// ```
     pub fn modinv(&self, modulus: &Self) -> Option<Self> {
         let result = self.data.modinv(&modulus.data)?;

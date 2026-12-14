@@ -17,6 +17,13 @@ use num_traits::{
 mod consts;
 use crate::consts::*;
 
+#[test]
+fn test_modinv_zero_modulus_returns_none() {
+    assert_eq!(BigInt::zero().modinv(&BigInt::zero()), None);
+    assert_eq!(BigInt::one().modinv(&BigInt::zero()), None);
+    assert_eq!(BigInt::from(42).modinv(&BigInt::zero()), None);
+}
+
 #[macro_use]
 mod macros;
 
